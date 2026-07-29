@@ -254,41 +254,32 @@ function Alternatives() {
 
         });
 
-        // TTD
+        // AREA TANDA TANGAN (TTD)
+        const finalY = (doc.lastAutoTable?.finalY || 100) + 15;
 
-        const finalY =
-            (doc.lastAutoTable?.finalY || 100) + 20;
+        // Koordinat sumbu X tengah untuk kolom Kiri & Kanan
+        const leftColX = 55;   // Rata tengah kolom kiri
+        const rightColX = 155; // Rata tengah kolom kanan
 
-        doc.text(
-            `Bogor, ${today}`,
-            140,
-            finalY
-        );
+        // Tanggal
+        doc.text(`Bogor, ${today}`, rightColX, finalY, { align: "center" });
 
-        doc.text(
-            "Pemilik Toko",
-            30,
-            finalY + 15
-        );
+        // Jabatan / Peran
+        doc.text("Pemilik Toko", leftColX, finalY + 10, { align: "center" });
+        doc.text("Admin / User", rightColX, finalY + 10, { align: "center" });
 
-        doc.text(
-            "User",
-            145,
-            finalY + 15
-        );
+        // --- GARIS LURUS TANDA TANGAN ---
+        // doc.line(x_awal, y, x_akhir, y)
 
-        doc.text(
-            "(....................)",
-            20,
-            finalY + 40
-        );
+        // Garis TTD Kiri (panjang garis 50 unit: dari X=30 sampai X=80)
+        doc.line(leftColX - 25, finalY + 35, leftColX + 25, finalY + 35);
 
-        doc.text(
-            "(....................)",
-            135,
-            finalY + 40
-        );
+        // Garis TTD Kanan (panjang garis 50 unit: dari X=130 sampai X=180)
+        doc.line(rightColX - 25, finalY + 35, rightColX + 25, finalY + 35);
 
+        // Nama Terang (Opsional: Jika ingin menambahkan tulisan nama di bawah garis)
+        // doc.text("( Nama Pemilik )", leftColX, finalY + 42, { align: "center" });
+        // doc.text("( Nama Admin )", rightColX, finalY + 42, { align: "center" });
         doc.save(
             "Laporan_Alternatif.pdf"
         );
@@ -477,7 +468,7 @@ function Alternatives() {
 
             </div>
 
-            {/* MODAL */}
+            {/* CARD */}
 
             {showModal && (
 
